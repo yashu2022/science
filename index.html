@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Science Master - Educational Game for Kids</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Start Screen -->
+    <div class="screen active" id="startScreen">
+        <div class="container">
+            <div class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🔬</span>
+                    AI Science Master
+                    <span class="title-icon">🧪</span>
+                </h1>
+                <p class="game-subtitle">Explore the wonders of science with AI!</p>
+            </div>
+
+            <div class="card glass-card">
+                <h2>Welcome, Young Scientist! 👋</h2>
+                
+                <div class="input-group">
+                    <label for="playerName">What's your name?</label>
+                    <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+                </div>
+
+                <div class="avatar-selection">
+                    <label>Choose your avatar:</label>
+                    <div class="avatar-grid">
+                        <div class="avatar-option" data-avatar="🧑‍🔬">🧑‍🔬</div>
+                        <div class="avatar-option" data-avatar="👩‍🔬">👩‍🔬</div>
+                        <div class="avatar-option" data-avatar="🦸">🦸</div>
+                        <div class="avatar-option" data-avatar="🦸‍♀️">🦸‍♀️</div>
+                        <div class="avatar-option" data-avatar="🧙">🧙</div>
+                        <div class="avatar-option" data-avatar="🧙‍♀️">🧙‍♀️</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-large" id="startBtn" disabled>
+                    Start Your Adventure! 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection Screen -->
+    <div class="screen" id="difficultyScreen">
+        <div class="container">
+            <div class="game-header">
+                <h1 class="game-title">Choose Your Challenge</h1>
+                <p class="game-subtitle">Select the difficulty level</p>
+            </div>
+
+            <div class="difficulty-grid">
+                <div class="difficulty-card" data-difficulty="easy">
+                    <div class="difficulty-icon">🌱</div>
+                    <h3>Easy</h3>
+                    <p>Perfect for beginners</p>
+                    <span class="difficulty-range">Numbers 10-30</span>
+                </div>
+                <div class="difficulty-card" data-difficulty="medium">
+                    <div class="difficulty-icon">🌟</div>
+                    <h3>Medium</h3>
+                    <p>Ready for more?</p>
+                    <span class="difficulty-range">Numbers 30-100</span>
+                </div>
+                <div class="difficulty-card" data-difficulty="hard">
+                    <div class="difficulty-icon">🔥</div>
+                    <h3>Hard</h3>
+                    <p>Challenge yourself!</p>
+                    <span class="difficulty-range">Numbers 100-500</span>
+                </div>
+                <div class="difficulty-card" data-difficulty="ai">
+                    <div class="difficulty-icon">🤖</div>
+                    <h3>AI Challenge</h3>
+                    <p>Ultimate test!</p>
+                    <span class="difficulty-range">Numbers 500+</span>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="backToDifficultyBtn">← Back</button>
+        </div>
+    </div>
+
+    <!-- Game Mode Selection Screen -->
+    <div class="screen" id="gameModeScreen">
+        <div class="container">
+            <div class="game-header">
+                <h1 class="game-title">Choose Game Mode</h1>
+                <p class="game-subtitle">How do you want to play?</p>
+            </div>
+
+            <div class="game-mode-grid">
+                <div class="game-mode-card" data-mode="practice">
+                    <div class="mode-icon">📚</div>
+                    <h3>Practice Mode</h3>
+                    <p>Take your time and learn at your own pace</p>
+                    <ul class="mode-features">
+                        <li>✓ Unlimited time</li>
+                        <li>✓ AI hints available</li>
+                        <li>✓ No pressure</li>
+                    </ul>
+                </div>
+                <div class="game-mode-card" data-mode="timeattack">
+                    <div class="mode-icon">⏱️</div>
+                    <h3>Time Attack</h3>
+                    <p>Answer as many questions as you can in 60 seconds!</p>
+                    <ul class="mode-features">
+                        <li>✓ 60 second timer</li>
+                        <li>✓ Rapid fire questions</li>
+                        <li>✓ Speed bonuses</li>
+                    </ul>
+                </div>
+                <div class="game-mode-card" data-mode="challenge">
+                    <div class="mode-icon">🏆</div>
+                    <h3>Challenge Mode</h3>
+                    <p>Complete 10 questions with limited lives</p>
+                    <ul class="mode-features">
+                        <li>✓ 10 questions</li>
+                        <li>✓ 3 lives</li>
+                        <li>✓ High stakes!</li>
+                    </ul>
+                </div>
+                <div class="game-mode-card" data-mode="daily">
+                    <div class="mode-icon">📅</div>
+                    <h3>Daily Challenge</h3>
+                    <p>Special puzzle of the day with bonus rewards</p>
+                    <ul class="mode-features">
+                        <li>✓ One per day</li>
+                        <li>✓ Bonus points</li>
+                        <li>✓ Unique problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" id="backToModeBtn">← Back</button>
+        </div>
+    </div>
+
+    <!-- Main Game Screen -->
+    <div class="screen" id="gameScreen">
+        <div class="game-container">
+            <!-- Game Header -->
+            <div class="game-top-bar">
+                <div class="player-info">
+                    <span class="player-avatar" id="gameAvatar">🧑‍🔬</span>
+                    <span class="player-name" id="gameName">Player</span>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="scoreDisplay">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Streak</span>
+                        <span class="stat-value streak" id="streakDisplay">0</span>
+                    </div>
+                    <div class="stat-item" id="timerContainer">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timerDisplay">--</span>
+                    </div>
+                    <div class="stat-item" id="livesContainer">
+                        <span class="stat-label">Lives</span>
+                        <span class="stat-value" id="livesDisplay">❤️❤️❤️</span>
+                    </div>
+                </div>
+                <button class="btn btn-icon" id="settingsBtn">⚙️</button>
+            </div>
+
+            <!-- Mascot -->
+            <div class="mascot" id="mascot">
+                <div class="mascot-character">🤖</div>
+                <div class="mascot-message" id="mascotMessage">Let's learn science!</div>
+            </div>
+
+            <!-- Question Display -->
+            <div class="question-container">
+                <div class="question-card glass-card">
+                    <div class="question-header">
+                        <span class="question-number" id="questionNumber">Question 1</span>
+                        <span class="question-topic" id="questionTopic">Physics</span>
+                    </div>
+                    <div class="question-text" id="questionText">
+                        Loading your first question...
+                    </div>
+                    <div class="question-image" id="questionImage"></div>
+                </div>
+
+                <!-- Answer Input -->
+                <div class="answer-section">
+                    <input type="number" id="answerInput" placeholder="Enter your answer" class="answer-input">
+                    <button class="btn btn-primary btn-large" id="submitBtn">
+                        Submit Answer ✓
+                    </button>
+                </div>
+
+                <!-- Hint Button -->
+                <div class="hint-section">
+                    <button class="btn btn-hint" id="hintBtn">
+                        💡 Get AI Hint
+                    </button>
+                    <div class="hint-display" id="hintDisplay"></div>
+                </div>
+            </div>
+
+            <!-- Feedback Display -->
+            <div class="feedback-overlay" id="feedbackOverlay">
+                <div class="feedback-content">
+                    <div class="feedback-icon" id="feedbackIcon">✓</div>
+                    <div class="feedback-text" id="feedbackText">Correct!</div>
+                    <div class="feedback-bonuses" id="feedbackBonuses"></div>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="btn btn-secondary" id="quitGameBtn">← Quit Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="screen" id="resultsScreen">
+        <div class="container">
+            <div class="results-card glass-card">
+                <h1 class="results-title">🎉 Game Complete! 🎉</h1>
+                
+                <div class="final-score">
+                    <div class="score-label">Final Score</div>
+                    <div class="score-value" id="finalScore">0</div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <span class="result-icon">✓</span>
+                        <span class="result-label">Correct Answers</span>
+                        <span class="result-value" id="correctAnswers">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-icon">🔥</span>
+                        <span class="result-label">Best Streak</span>
+                        <span class="result-value" id="bestStreak">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-icon">⚡</span>
+                        <span class="result-label">Speed Bonuses</span>
+                        <span class="result-value" id="speedBonuses">0</span>
+                    </div>
+                </div>
+
+                <div class="new-achievements" id="newAchievements"></div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="playAgainBtn">Play Again 🔄</button>
+                    <button class="btn btn-secondary" id="viewStatsBtn">View Stats 📊</button>
+                    <button class="btn btn-secondary" id="mainMenuBtn">Main Menu 🏠</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Screen -->
+    <div class="screen" id="statsScreen">
+        <div class="container">
+            <div class="game-header">
+                <h1 class="game-title">📊 Your Statistics</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-card-icon">🎮</div>
+                    <div class="stat-card-value" id="totalGames">0</div>
+                    <div class="stat-card-label">Games Played</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-card-icon">✓</div>
+                    <div class="stat-card-value" id="totalCorrect">0</div>
+                    <div class="stat-card-label">Correct Answers</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-card-icon">🎯</div>
+                    <div class="stat-card-value" id="accuracy">0%</div>
+                    <div class="stat-card-label">Accuracy</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-card-icon">⭐</div>
+                    <div class="stat-card-value" id="avgScore">0</div>
+                    <div class="stat-card-label">Average Score</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-card-icon">🔥</div>
+                    <div class="stat-card-value" id="longestStreak">0</div>
+                    <div class="stat-card-label">Longest Streak</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-card-icon">📚</div>
+                    <div class="stat-card-value" id="favoriteTopic">-</div>
+                    <div class="stat-card-label">Favorite Topic</div>
+                </div>
+            </div>
+
+            <!-- Achievement Showcase -->
+            <div class="achievements-section">
+                <h2>🏆 Achievements</h2>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard-section">
+                <h2>🏅 Leaderboard - Top 10</h2>
+                <div class="leaderboard-list" id="leaderboardList"></div>
+            </div>
+
+            <button class="btn btn-secondary" id="backToMenuBtn">← Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="btn btn-icon close-modal" id="closeSettings">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="darkModeToggle">
+                        <span class="setting-icon">🌙</span>
+                        Dark Mode
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label for="soundToggle">
+                        <span class="setting-icon">🔊</span>
+                        Sound Effects
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <span class="setting-icon">🔑</span>
+                        Gemini API Key
+                    </label>
+                    <input type="password" id="apiKeyInput" placeholder="Enter your API key" class="api-key-input">
+                    <button class="btn btn-small" id="saveApiKeyBtn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
